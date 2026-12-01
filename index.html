@@ -4,65 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAS Mini Sari-Sari Store</title>
+<meta name="description" content="Order snacks and drinks from the HAS Mini Sari-Sari Store.">
+<meta name="theme-color" content="#d6246e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HAS Mini Sari-Sari Store">
+<meta property="og:description" content="Order snacks and drinks, pay with E-Lista, and pick up at the office.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AA%3C/text%3E%3C/svg%3E">
+<!-- If JavaScript is off, this still sends people to the store after 2 seconds -->
+<noscript><meta http-equiv="refresh" content="2;url=https://script.google.com/macros/s/AKfycbzpz2qYViJ8dAROwjuRW7WEHntU4FB68WjB-VkjophzO3fYXOdSlCzq-fGSRWECucJx5A/exec"></noscript>
 <style>
-  html, body { margin:0; height:100%; background:#f7f6f9; }
-  body.dark { background:#000; }
-  iframe { border:0; width:100%; height:100%; display:block; }
+:root{--bg:#fdf3f7;--card:#ffffff;--ink:#2b1b24;--muted:#7a6670;--brand:#d6246e;--brand2:#f06292;--line:#f3d3e0}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1217;--card:#271a21;--ink:#f6e9ef;--muted:#b9a3ad;--line:#3d2a33}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 10px 30px rgba(214,36,110,.12)}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+h1{margin:0 0 4px;font-size:22px}
+.sub{margin:0 0 22px;color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.spin{width:26px;height:26px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+p{margin:0 0 18px;color:var(--muted);font-size:14px}
+a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+a.btn:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
 </style>
 </head>
 <body>
-<iframe id="app" title="HAS Mini Sari-Sari Store"></iframe>
-
+<main class="card">
+  <div class="logo" aria-hidden="true">🏪</div>
+  <h1>HAS Mini Sari-Sari Store</h1>
+  <div class="sub">Opening the store…</div>
+  <div class="spin" role="status" aria-label="Loading"></div>
+  <p>If the store does not open by itself, tap the button.</p>
+  <a class="btn" id="go" href="https://script.google.com/macros/s/AKfycbzpz2qYViJ8dAROwjuRW7WEHntU4FB68WjB-VkjophzO3fYXOdSlCzq-fGSRWECucJx5A/exec">Open the store</a>
+</main>
 <script>
-  /* ===== SETTINGS: the only line you ever need to change ===== */
-  // Your Apps Script web app link (Deploy > Manage deployments > Web app URL), ending in /exec
-  const EXEC_URL = "https://script.google.com/macros/s/AKfycbwrlS-o1HwtakfL_xoXZAocuOT-ieei2UoTcNxKYMLIqE-sBSJe0E2S2ynNtJQgHZED/exec";
-  /* =========================================================== */
+/* ===== The ONLY thing you may ever need to change: the store link =====
+   It stays the same when you deploy a NEW VERSION of the same deployment, so normally you never edit this file. */
+var STORE_URL = "https://script.google.com/macros/s/AKfycbzpz2qYViJ8dAROwjuRW7WEHntU4FB68WjB-VkjophzO3fYXOdSlCzq-fGSRWECucJx5A/exec";
 
-  const frame = document.getElementById("app");
-
-  function getSavedTheme() {
-    try { return localStorage.getItem("hasTheme"); } catch (e) { return null; }
-  }
-  function saveTheme(theme) {
-    try { localStorage.setItem("hasTheme", theme); } catch (e) {}
-    document.body.classList.toggle("dark", theme === "dark");
-  }
-
-  // Opens the store ("store") or the E-Lista balance page ("elista") inside the frame
-  function openPage(page, theme) {
-    const params = ["embed=1"];
-    if (page === "elista") params.push("page=elista");
-    if (theme === "dark" || theme === "light") params.push("theme=" + theme);
-    frame.src = EXEC_URL + "?" + params.join("&");
-  }
-
-  // Only messages that come from Google's own Apps Script page are accepted
-  function isFromGoogle(origin) {
-    try {
-      const host = new URL(origin).hostname;
-      return host === "script.google.com" || host.endsWith(".googleusercontent.com");
-    } catch (e) { return false; }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!isFromGoogle(event.origin)) return;
-    const msg = event.data;
-    if (!msg || msg.source !== "has-store") return;
-
-    const theme = (msg.theme === "dark" || msg.theme === "light") ? msg.theme : "";
-    if (theme) saveTheme(theme);
-
-    if (msg.action === "go" && (msg.page === "store" || msg.page === "elista")) {
-      openPage(msg.page, theme);
-    }
-  });
-
-  // First load. A link like  .../?page=elista  opens the E-Lista page directly.
-  const startTheme = getSavedTheme();
-  if (startTheme) document.body.classList.toggle("dark", startTheme === "dark");
-  const startPage = new URLSearchParams(location.search).get("page") === "elista" ? "elista" : "store";
-  openPage(startPage, startTheme);
+/* Extra words after the link are passed on, so these also work:
+   .../has-store/?page=elista   -> E-Lista page
+   .../has-store/?page=seller   -> Seller portal */
+var target = STORE_URL + (location.search || "");
+document.getElementById("go").href = target;
+setTimeout(function () { location.replace(target); }, 1000);
 </script>
 </body>
 </html>
