@@ -9,26 +9,43 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="HAS Mini Sari-Sari Store">
 <meta property="og:description" content="Order snacks and drinks, pay with E-Lista, and pick up at the office.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AA%3C/text%3E%3C/svg%3E">
 <style>
   html,body{margin:0;height:100%;background:#fdf3f7;overflow:hidden}
   iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#fdf3f7}
   #splash{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;text-align:center;padding:24px;
-    background:linear-gradient(135deg,#f06292 0%,#d6246e 55%,#b01857 100%);transition:opacity .4s ease}
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#292431;text-align:center;padding:24px;
+    background:linear-gradient(135deg,#fff0f6 0%,#fee9f2 55%,#fce5ef 100%);transition:opacity .4s ease}
   #splash.hide{opacity:0;pointer-events:none}
-  .logo{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:44px}
-  #splash h1{margin:0;font-size:22px;font-weight:800}
-  .spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+  .logo{width:min(190px,52vw);height:auto;display:block}
+  .has{font-family:'Fredoka','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:64px;line-height:.9;letter-spacing:3px;color:#D70F64;margin-top:2px}
+  .sub{font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:4px;color:#292431}
+  .rule{width:210px;max-width:60vw;height:3px;border-radius:2px;background:#D70F64;margin:2px 0 -4px}
+  .tag{font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.6px;color:#6b6472}
+  #splash h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+  .spin{width:26px;height:26px;border:3px solid #f8d6e5;border-top-color:#D70F64;border-radius:50%;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.spin{animation:none}}
   #slow{display:none;font-size:13.5px;max-width:320px;line-height:1.5}
-  #slow a{color:#fff;font-weight:700}
+  #slow a{color:#D70F64;font-weight:700}
 </style>
 </head>
 <body>
   <div id="splash">
-    <div class="logo" aria-hidden="true">🏪</div>
+    <svg class="logo" viewBox="0 0 200 190" role="img" aria-label="HAS Mini Sari-Sari Store">
+      <ellipse cx="100" cy="177" rx="80" ry="7" fill="#f8d6e5"/><rect x="34" y="70" width="132" height="102" rx="6" fill="#fff" stroke="#D70F64" stroke-width="5"/>
+      <rect x="48" y="104" width="52" height="40" rx="6" fill="#fff0f6" stroke="#D70F64" stroke-width="4"/><line x1="48" y1="132" x2="100" y2="132" stroke="#D70F64" stroke-width="4"/>
+      <circle cx="62" cy="123" r="6" fill="#FFC24B"/><circle cx="76" cy="123" r="6" fill="#D70F64"/><circle cx="90" cy="123" r="6" fill="#FFC24B"/>
+      <path d="M116 172V122a16 16 0 0 1 32 0V172Z" fill="#D70F64"/><circle cx="141" cy="150" r="2.6" fill="#fff"/>
+      <rect x="20" y="38" width="32" height="34" fill="#D70F64"/><rect x="52" y="38" width="32" height="34" fill="#fff"/><rect x="84" y="38" width="32" height="34" fill="#D70F64"/><rect x="116" y="38" width="32" height="34" fill="#fff"/><rect x="148" y="38" width="32" height="34" fill="#D70F64"/>
+      <path d="M20 72a16 16 0 0 0 32 0Z" fill="#D70F64"/><path d="M52 72a16 16 0 0 0 32 0Z" fill="#fff"/><path d="M84 72a16 16 0 0 0 32 0Z" fill="#D70F64"/><path d="M116 72a16 16 0 0 0 32 0Z" fill="#fff"/><path d="M148 72a16 16 0 0 0 32 0Z" fill="#D70F64"/>
+      <path d="M52 72a16 16 0 0 0 32 0M116 72a16 16 0 0 0 32 0" fill="none" stroke="#f8d6e5" stroke-width="2"/>
+      <polygon points="44,12 156,12 180,38 20,38" fill="#b80c55"/><path d="M100 33l-8-8a4.5 4.5 0 0 1 8-6 4.5 4.5 0 0 1 8 6Z" fill="#fff"/></svg>
+    <div class="has" aria-hidden="true">HAS</div>
+    <div class="sub" aria-hidden="true">MINI SARI-SARI STORE</div>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="tag" aria-hidden="true">Your office corner store</div>
     <h1>HAS Mini Sari-Sari Store</h1>
     <div class="spin" role="status" aria-label="Loading"></div>
     <div id="slow">Taking a while? <a id="direct" href="#" target="_blank" rel="noopener">Open the store in a new tab &#8599;</a></div>
