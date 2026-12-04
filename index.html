@@ -5,53 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HAS Mini Sari-Sari Store</title>
 <meta name="description" content="Order snacks and drinks from the HAS Mini Sari-Sari Store.">
-<meta name="theme-color" content="#d6246e">
+<meta name="theme-color" content="#00B14F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HAS Mini Sari-Sari Store">
 <meta property="og:description" content="Order snacks and drinks, pay with E-Lista, and pick up at the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<meta name="theme-color" content="#D70F64">
+<link rel="manifest" href="manifest.json?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<meta name="theme-color" content="#00B14F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HAS Store">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
-<link rel="shortcut icon" href="icon-192.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=6">
+<link rel="shortcut icon" href="icon-192.png?v=6">
 <style>
-  html,body{margin:0;height:100%;background:#fdf3f7;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#fdf3f7}
+  html,body{margin:0;height:100%;background:#f5f5f5;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#f5f5f5}
   #splash{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#292431;text-align:center;padding:24px;
-    background:linear-gradient(135deg,#fff0f6 0%,#fee9f2 55%,#fce5ef 100%);transition:opacity .4s ease}
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c1c1c;text-align:center;padding:24px;
+    background:linear-gradient(135deg,#e8f7ee 0%,#dff3e6 55%,#d4f0df 100%);transition:opacity .4s ease}
   #splash.hide{opacity:0;pointer-events:none}
   .logo{width:min(190px,52vw);height:auto;display:block}
-  .has{font-family:'Fredoka','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:64px;line-height:.9;letter-spacing:3px;color:#D70F64;margin-top:2px}
-  .sub{font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:4px;color:#292431}
-  .rule{width:210px;max-width:60vw;height:3px;border-radius:2px;background:#D70F64;margin:2px 0 -4px}
+  .has{font-family:'Fredoka','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:64px;line-height:.9;letter-spacing:3px;color:#00B14F;margin-top:2px}
+  .sub{font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:4px;color:#1c1c1c}
+  .rule{width:210px;max-width:60vw;height:3px;border-radius:2px;background:#00B14F;margin:2px 0 -4px}
   .tag{font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.6px;color:#6b6472}
   #splash h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
-  .spin{width:26px;height:26px;border:3px solid #f8d6e5;border-top-color:#D70F64;border-radius:50%;animation:sp .8s linear infinite}
+  .spin{width:26px;height:26px;border:3px solid #bfe6cd;border-top-color:#00B14F;border-radius:50%;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.spin{animation:none}}
   #slow{display:none;font-size:13.5px;max-width:320px;line-height:1.5}
-  #slow a{color:#D70F64;font-weight:700}
+  #slow a{color:#00B14F;font-weight:700}
 </style>
 </head>
 <body>
   <div id="splash">
-    <svg class="logo" viewBox="0 0 200 190" role="img" aria-label="HAS Mini Sari-Sari Store">
-      <ellipse cx="100" cy="177" rx="80" ry="7" fill="#f8d6e5"/><rect x="34" y="70" width="132" height="102" rx="6" fill="#fff" stroke="#D70F64" stroke-width="5"/>
-      <rect x="48" y="104" width="52" height="40" rx="6" fill="#fff0f6" stroke="#D70F64" stroke-width="4"/><line x1="48" y1="132" x2="100" y2="132" stroke="#D70F64" stroke-width="4"/>
-      <circle cx="62" cy="123" r="6" fill="#FFC24B"/><circle cx="76" cy="123" r="6" fill="#D70F64"/><circle cx="90" cy="123" r="6" fill="#FFC24B"/>
-      <path d="M116 172V122a16 16 0 0 1 32 0V172Z" fill="#D70F64"/><circle cx="141" cy="150" r="2.6" fill="#fff"/>
-      <rect x="20" y="38" width="32" height="34" fill="#D70F64"/><rect x="52" y="38" width="32" height="34" fill="#fff"/><rect x="84" y="38" width="32" height="34" fill="#D70F64"/><rect x="116" y="38" width="32" height="34" fill="#fff"/><rect x="148" y="38" width="32" height="34" fill="#D70F64"/>
-      <path d="M20 72a16 16 0 0 0 32 0Z" fill="#D70F64"/><path d="M52 72a16 16 0 0 0 32 0Z" fill="#fff"/><path d="M84 72a16 16 0 0 0 32 0Z" fill="#D70F64"/><path d="M116 72a16 16 0 0 0 32 0Z" fill="#fff"/><path d="M148 72a16 16 0 0 0 32 0Z" fill="#D70F64"/>
-      <path d="M52 72a16 16 0 0 0 32 0M116 72a16 16 0 0 0 32 0" fill="none" stroke="#f8d6e5" stroke-width="2"/>
-      <polygon points="44,12 156,12 180,38 20,38" fill="#b80c55"/><path d="M100 33l-8-8a4.5 4.5 0 0 1 8-6 4.5 4.5 0 0 1 8 6Z" fill="#fff"/></svg>
-    <div class="has" aria-hidden="true">HAS</div>
-    <div class="sub" aria-hidden="true">MINI SARI-SARI STORE</div>
+    <svg class="logo" viewBox="20 20 160 164" role="img" aria-label="HAS Mini Sari-Sari Store"><path d="M28 46h144l-12-22H40Z" fill="#006b30"/><rect x="28" y="46" width="36" height="16" fill="#00B14F"/><rect x="64" y="46" width="36" height="16" fill="#7bdba0"/><rect x="100" y="46" width="36" height="16" fill="#00B14F"/><rect x="136" y="46" width="36" height="16" fill="#7bdba0"/><path d="M28 60a18 18 0 0 0 36 0Z" fill="#00B14F"/><path d="M64 60a18 18 0 0 0 36 0Z" fill="#7bdba0"/><path d="M100 60a18 18 0 0 0 36 0Z" fill="#00B14F"/><path d="M136 60a18 18 0 0 0 36 0Z" fill="#7bdba0"/><path d="M30.0 160.0H43.10059851390665V140.60852002149463H60.481590601663974V160.0H73.58218911557061V111.68343617395817H60.481590601663974V130.0372449830452H43.10059851390665V111.68343617395817H30.0ZM75.59267700631867 160.0H90.24978227435284L92.90881464598735 150.72581392332353H107.76048325828745L110.54922452609927 160.0H125.40089313839937L109.15485389219336 111.68343617395817H91.25502621972686ZM95.69755591379916 140.93279226193786C97.38377156410398 135.031037485871 98.74571497396556 128.74015602127227 100.07523115978282 122.4168473326292C101.53445624177738 128.74015602127227 103.09096299590489 135.031037485871 104.84203309429836 140.93279226193786ZM149.04293364463467 160.0C162.12375155187428 160.0 169.99999999999997 154.84581158138428 169.99999999999997 145.51767916732518C169.99999999999997 138.37138111452055 165.24649322734263 133.31205505943763 153.83113754701947 131.09859991033886L149.59808772027347 130.2764594263879C144.70579242870642 129.32783579105984 142.65866177478827 128.03138348944486 142.65866177478827 125.7863075525018C142.65866177478827 123.6993355547801 144.5670039097967 122.18153773825523 148.90414512572497 122.18153773825523C153.44946912001777 122.18153773825523 155.60069116311817 123.98392264537851 155.84357107121016 127.05113906627253H169.30605740545144C169.2366631459966 117.81786901574621 161.42980895732575 111.68343617395817 148.90414512572497 111.68343617395817C136.62136120221615 111.68343617395817 128.0164730298145 117.7230066522134 128.0164730298145 126.67168961214131C128.0164730298145 134.03933317985582 133.6027109159301 138.18165638745495 142.72805603424314 139.95242050673397L147.93262549335702 140.96428571775056C153.6576518983823 142.07101329229994 155.70478255230046 143.3990863817592 155.70478255230046 145.51767916732518C155.70478255230046 147.85761746780102 153.31068060110806 149.50189843570297 148.8347508662701 149.50189843570297C143.42199862879164 149.50189843570297 140.26455982359587 147.19358092307138 140.0216799155039 142.86153298840665H126.69798210017231C126.76737635962716 154.68770764216296 135.54575018066595 160.0 149.04293364463467 160.0Z" fill="#00B14F"/><rect x="46" y="172" width="108" height="7" rx="3.5" fill="#FFC24B"/></svg>
+        <div class="sub" aria-hidden="true">MINI SARI-SARI STORE</div>
     <div class="rule" aria-hidden="true"></div>
     <div class="tag" aria-hidden="true">Your office corner store</div>
     <h1>HAS Mini Sari-Sari Store</h1>
